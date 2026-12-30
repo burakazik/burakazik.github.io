@@ -20,6 +20,12 @@ const ICERIK = {
       link: "https://sagsoldirsek.vercel.app/",
     },
     {
+      ad: "Bebek Adımları",
+      aciklama: "Java öğrenirken yazdığım 22 küçük program. İlk satırdan burs sistemine kadar.",
+      araclar: "Java",
+      link: "https://github.com/burakazik/bebek-adimlari",
+    },
+    {
       ad: "Sıralama akışı",
       aciklama: "Kabarcık sıralamayı akış şemasıyla aynı anda, adım adım gösteren panel.",
       araclar: "JavaScript, SVG",
