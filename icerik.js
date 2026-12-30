@@ -14,6 +14,12 @@ const ICERIK = {
   // Yeni proje eklemek için bir { ... } bloğunu kopyalayıp altına yapıştır.
   projeler: [
     {
+      ad: "Harput: Casusun Kaçışı",
+      aciklama: "Tarayıcıda oynanan 3D kaçış oyunu. Üç kişilik bir ekiple yaptık.",
+      araclar: "JavaScript, Three.js",
+      link: "https://sagsoldirsek.vercel.app/",
+    },
+    {
       ad: "Sıralama akışı",
       aciklama: "Kabarcık sıralamayı akış şemasıyla aynı anda, adım adım gösteren panel.",
       araclar: "JavaScript, SVG",
