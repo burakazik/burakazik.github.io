@@ -1,0 +1,222 @@
+const $ = (id) => document.getElementById(id);
+const sakin = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const ekle = (ust, etiket, yazi, sinif) => {
+  const e = document.createElement(etiket);
+  if (yazi) e.textContent = yazi;
+  if (sinif) e.className = sinif;
+  ust.append(e);
+  return e;
+};
+
+/* ---------- İçerik (icerik.js) ---------- */
+{
+  document.title = ICERIK.ad;
+  for (const e of document.querySelectorAll("[data-alan]")) e.textContent = ICERIK[e.dataset.alan];
+
+  for (const p of ICERIK.projeler) {
+    const satir = ekle($("liste"), p.link ? "a" : "article");
+    if (p.link) satir.href = p.link;
+    ekle(satir, "h3", p.ad);
+    ekle(satir, "p", p.aciklama);
+    ekle(satir, "span", p.araclar);
+  }
+
+  const baglar = [
+    ["E-posta gönder", ICERIK.eposta && "mailto:" + ICERIK.eposta],
+    ["GitHub", ICERIK.github],
+    ["LinkedIn", ICERIK.linkedin],
+    ["Instagram", ICERIK.instagram],
+  ].filter(([, adres]) => adres);
+  for (const [ad, adres] of baglar) ekle($("baglantilar"), "a", ad, "dugme").href = adres;
+  if (!baglar.length) ekle($("baglantilar"), "p", "İletişim bağlantıları yakında burada.");
+}
+
+/* ---------- Kabarcık sıralama ---------- */
+{
+  let dizi, adimlar, zaman, calisiyor = !sakin;
+  const kutu = $("cubuklar");
+  for (let i = 0; i < 9; i++) ekle(kutu, "i");
+
+  function* sirala(a) {
+    let kars = 0, deg = 0;
+    yield { k: "basla", kars, deg, son: a.length };
+    for (let son = a.length - 1; son > 0; son--) {
+      let degisti = false;
+      for (let j = 0; j < son; j++) {
+        kars++;
+        yield { k: "karsilastir", y: kars === 1 ? "basla" : "dongu", j, kars, deg, son: son + 1 };
+        const buyuk = a[j] > a[j + 1];
+        if (buyuk) {
+          [a[j], a[j + 1]] = [a[j + 1], a[j]];
+          deg++;
+          degisti = true;
+          yield { k: "degistir", y: "evet", j, kars, deg, son: son + 1 };
+        }
+        yield { k: "sonraki", y: buyuk ? "degisti" : "hayir", j, kars, deg, son: son + 1 };
+      }
+      if (!degisti) break;
+    }
+    yield { k: "bitti", y: "bitti", kars, deg, son: 0 };
+  }
+
+  const ciz = (d) => {
+    for (const e of document.querySelectorAll("#sema .acik")) e.classList.remove("acik");
+    $("k-" + d.k).classList.add("acik");
+    if (d.y) $("y-" + d.y).classList.add("acik");
+    [...kutu.children].forEach((c, i) => {
+      c.style.height = dizi[i] * 10 + "%";
+      c.className = i >= d.son ? "tamam" : d.j !== undefined && (i === d.j || i === d.j + 1) ? "bak" : "";
+    });
+    $("s-kars").textContent = d.kars;
+    $("s-deg").textContent = d.deg;
+  };
+
+  const ilerle = () => {
+    clearTimeout(zaman);
+    const { value, done } = adimlar.next();
+    if (done) return karistir();
+    ciz(value);
+    if (calisiyor) zaman = setTimeout(ilerle, value.k === "bitti" ? 3200 : 430);
+  };
+
+  const karistir = () => {
+    dizi = [2, 3, 4, 5, 6, 7, 8, 9, 10];
+    for (let i = dizi.length - 1; i > 0; i--) {
+      const r = Math.floor(Math.random() * (i + 1));
+      [dizi[i], dizi[r]] = [dizi[r], dizi[i]];
+    }
+    adimlar = sirala(dizi);
+    ilerle();
+  };
+
+  const dugme = () => { $("oynat").textContent = calisiyor ? "Duraklat" : "Başlat"; };
+  $("oynat").onclick = () => {
+    calisiyor = !calisiyor;
+    dugme();
+    if (calisiyor) ilerle(); else clearTimeout(zaman);
+  };
+  $("karistir").onclick = karistir;
+  dugme();
+  karistir();
+}
+
+/* ---------- İkili arama ---------- */
+{
+  const ara = () => {
+    const hedef = +$("hedef").value;
+    let alt = 1, ust = 100, adim = 0, orta;
+    $("hedef-yazi").textContent = hedef;
+    $("adimlar").replaceChildren();
+    do {
+      orta = Math.floor((alt + ust) / 2);
+      adim++;
+      const li = ekle($("adimlar"), "li", "", orta === hedef ? "buldu" : "");
+      ekle(li, "b", String(orta));
+      const ray = ekle(li, "div");
+      const aralik = ekle(ray, "i");
+      aralik.style.left = alt - 1 + "%";
+      aralik.style.width = ust - alt + 1 + "%";
+      ekle(ray, "u").style.left = orta - 0.5 + "%";
+      ekle(li, "span", orta === hedef ? "buldum" : hedef > orta ? "daha büyük" : "daha küçük");
+      if (hedef > orta) alt = orta + 1; else ust = orta - 1;
+    } while (orta !== hedef);
+    $("sonuc").textContent = `${hedef} sayısını ${adim} adımda buldum.`;
+  };
+  $("hedef").oninput = ara;
+  ara();
+}
+
+/* ---------- Arkadaki ışık akışı (WebGL) ---------- */
+{
+  const tuval = $("akis");
+  const gl = tuval.getContext("webgl", { antialias: false, alpha: false });
+  const kod = `
+precision highp float;
+uniform vec2 boyut; uniform float t, kay; uniform vec3 fare;
+float tel(float u, float f, float faz){ return pow(.5 + .5*sin(u*f + faz), 14.); }
+void main(){
+  vec2 p = (gl_FragCoord.xy*2. - boyut) / boyut.y;
+  float oran = boyut.x / boyut.y;
+  float y = p.y - kay*1.1;
+  float orta = oran*.30 + oran*.42*sin(y*.95 + .5) + .10*sin(y*2.1 - t*.25);
+  float en = .10 + .34*pow(.5 + .5*sin(y*1.25 + 2.4 + t*.08), 1.6);
+  float dy = p.y - fare.y;
+  float cekim = exp(-dy*dy*2.2) * fare.z;
+  orta += (fare.x - orta) * cekim * .6;
+  en *= 1. - .35*cekim;
+  float u = (p.x - orta) / en;
+  float govde = exp(-u*u*1.3);
+  float hale = exp(-abs(u)*.85) * .22;
+  float bukum = u + .22*sin(y*2.4 - t*.6);
+  float teller = tel(bukum, 9., y*1.5 - t*.5)*.8
+               + tel(bukum, 17., -y*2.2 + t*.7)*.55
+               + tel(bukum, 31., y*3. - t*.9)*.35;
+  float nabiz = .75 + .25*sin(y*3.5 + t*1.4);
+  vec3 yesil = vec3(.36,.98,.36), deniz = vec3(.04,.70,.55), mavi = vec3(.08,.42,.95);
+  vec3 renk = mix(yesil, deniz, smoothstep(-1.1,.2,u));
+  renk = mix(renk, mavi, smoothstep(.1,1.5,u));
+  vec3 c = renk*(govde*.34 + hale) + renk*teller*govde*nabiz*.85;
+  c += vec3(.75,1.,.8)*pow(teller*govde*.62, 3.)*.35;
+  c *= 1. + .7*fare.z*exp(-dot(p - fare.xy, p - fare.xy)*3.);
+  float sol = smoothstep(-oran, oran*.15, p.x);
+  c *= mix(.30, 1., sol) * (oran < 1. ? .55 : 1.2);
+  c = 1. - exp(-c*1.25);
+  c += (fract(sin(dot(gl_FragCoord.xy, vec2(12.9898,78.233)))*43758.5453) - .5)/160.;
+  gl_FragColor = vec4(vec3(.012,.031,.027) + c, 1.);
+}`;
+  const golge = (tur, kaynak) => {
+    const s = gl.createShader(tur);
+    gl.shaderSource(s, kaynak);
+    gl.compileShader(s);
+    return s;
+  };
+  const prog = gl && gl.createProgram();
+  if (gl) {
+    gl.attachShader(prog, golge(gl.VERTEX_SHADER, "attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}"));
+    gl.attachShader(prog, golge(gl.FRAGMENT_SHADER, kod));
+    gl.linkProgram(prog);
+  }
+  if (gl && gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+    gl.useProgram(prog);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    const konum = gl.getAttribLocation(prog, "a");
+    gl.enableVertexAttribArray(konum);
+    gl.vertexAttribPointer(konum, 2, gl.FLOAT, false, 0, 0);
+    const [uB, uT, uK, uF] = ["boyut", "t", "kay", "fare"].map((ad) => gl.getUniformLocation(prog, ad));
+    let kay = scrollY / innerHeight;
+    const fare = [0, 0, 0], imlec = [0, 0, 0]; // x, y, etki (0-1)
+    if (!sakin) {
+      addEventListener("pointermove", (e) => {
+        if (e.pointerType === "touch") return;
+        imlec[0] = (e.clientX * 2 - innerWidth) / innerHeight;
+        imlec[1] = 1 - (e.clientY * 2) / innerHeight;
+        if (fare[2] < 0.02) { fare[0] = imlec[0]; fare[1] = imlec[1]; }
+        imlec[2] = 1;
+      }, { passive: true });
+      document.documentElement.addEventListener("pointerleave", () => { imlec[2] = 0; });
+    }
+
+    const boyutla = () => {
+      const o = Math.min(devicePixelRatio, 1.25);
+      tuval.width = Math.round(tuval.clientWidth * o);
+      tuval.height = Math.round(tuval.clientHeight * o);
+      gl.viewport(0, 0, tuval.width, tuval.height);
+    };
+    const kare = (ms) => {
+      const hedef = scrollY / innerHeight;
+      kay = sakin ? hedef : kay + (hedef - kay) * 0.09; // kaydırmayı yumuşakça izler
+      gl.uniform2f(uB, tuval.width, tuval.height);
+      gl.uniform1f(uT, sakin ? 4 : ms / 1000);
+      gl.uniform1f(uK, kay);
+      for (let i = 0; i < 3; i++) fare[i] += (imlec[i] - fare[i]) * 0.07;
+      gl.uniform3f(uF, fare[0], fare[1], fare[2]);
+      gl.drawArrays(gl.TRIANGLES, 0, 3);
+      if (!sakin) requestAnimationFrame(kare);
+    };
+    boyutla();
+    addEventListener("resize", () => { boyutla(); if (sakin) kare(0); });
+    if (sakin) addEventListener("scroll", () => kare(0), { passive: true });
+    requestAnimationFrame(kare);
+  }
+}
