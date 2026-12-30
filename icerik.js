@@ -4,7 +4,7 @@ const ICERIK = {
   ad: "Burak Azık",
   rol: "Yazılım mühendisliği öğrencisi",
   hakkimda:
-    "Yazılım mühendisliği birinci sınıftayım. Algoritma ve programlama çalışıyorum; bir konuyu gerçekten anladığımı, onu ekranda çalıştırabildiğimde anlıyorum. Bu site de o denemelerin toplandığı yer.",
+    "Selam! Yazılım mühendisliğinde ilk yılım. Şu sıralar algoritmalarla uğraşıyorum, öğrendikçe yaptıklarımı buraya ekleyeceğim :)",
 
   eposta: "",    // örnek: "ben@ornek.com" (herkese açık görünür)
   github: "https://github.com/burakazik",
