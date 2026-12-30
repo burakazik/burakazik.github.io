@@ -33,41 +33,22 @@
     <div class="giris">
       <p class="rol" data-alan="rol"></p>
       <h1>Yolun başındayım, <em>yaza yaza</em> öğreniyorum.</h1>
-      <p class="alt">Şu sıralar algoritmalarla uğraşıyorum. Kabarcık sıralama bunlardan ilki.</p>
+      <p class="alt">Şu sıralar algoritmalarla uğraşıyorum. Ekranda yazılan kodlar ilk Java programlarımdan.</p>
       <div class="sira">
         <a class="dugme" href="#projeler">Projelere bak</a>
         <a class="dugme cam" href="#deney">Kendin dene</a>
       </div>
     </div>
 
-    <div class="panel" aria-label="Kabarcık sıralama gösterimi">
-      <div class="panel-bas">
-        <h2>Kabarcık sıralama</h2>
-        <div class="sira">
+    <div class="sahne">
+      <div id="ekran" class="ekran" role="group" aria-label="Java programlarımdan örnekler">
+        <div class="ekran-bas">
+          <div id="sekmeler" class="sekmeler"></div>
           <button id="oynat" type="button">Duraklat</button>
-          <button id="karistir" type="button">Karıştır</button>
         </div>
+        <div class="kod"><pre id="satirlar" aria-hidden="true"></pre><pre id="kod"></pre></div>
+        <div class="konsol"><p id="komut"></p><pre id="cikti"></pre></div>
       </div>
-      <svg id="sema" viewBox="0 0 424 172" role="img" aria-label="Akış şeması: başla, karşılaştır, gerekirse yer değiştir, sonraki çifte geç, sıralanınca bitir">
-        <g class="yol">
-          <path id="y-basla" d="M94 38H130"/>
-          <path id="y-evet" d="M286 38H316"/>
-          <path id="y-hayir" d="M240 56C240 78 255 78 255 100"/>
-          <path id="y-degisti" d="M366 56C366 96 346 118 312 118"/>
-          <path id="y-dongu" d="M198 118C160 118 160 84 160 56"/>
-          <path id="y-bitti" d="M255 136C255 170 55 170 55 136"/>
-        </g>
-        <g class="etiket"><text x="301" y="28">evet</text><text x="268" y="76">hayır</text></g>
-        <g class="kutu">
-          <g id="k-basla"><rect x="10" y="20" width="84" height="36" rx="10"/><text x="52" y="43">Başla</text></g>
-          <g id="k-karsilastir"><rect x="130" y="20" width="156" height="36" rx="10"/><text x="208" y="43">Soldaki büyük mü?</text></g>
-          <g id="k-degistir"><rect x="316" y="20" width="100" height="36" rx="10"/><text x="366" y="43">Yer değiştir</text></g>
-          <g id="k-sonraki"><rect x="198" y="100" width="114" height="36" rx="10"/><text x="255" y="123">Sonraki çift</text></g>
-          <g id="k-bitti"><rect x="10" y="100" width="90" height="36" rx="10"/><text x="55" y="123">Sıralandı</text></g>
-        </g>
-      </svg>
-      <div id="cubuklar" aria-hidden="true"></div>
-      <p class="sayac"><span><b id="s-kars">0</b> karşılaştırma</span><span><b id="s-deg">0</b> yer değiştirme</span></p>
     </div>
   </section>
 

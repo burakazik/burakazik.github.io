@@ -14,13 +14,38 @@ const ekle = (ust, etiket, yazi, sinif) => {
   for (const e of document.querySelectorAll("[data-alan]")) e.textContent = ICERIK[e.dataset.alan];
 
   for (const p of ICERIK.projeler) {
-    const satir = ekle($("liste"), p.link ? "a" : "article");
-    if (p.link) satir.href = p.link;
-    ekle(satir, "h3", p.ad);
-    ekle(satir, "p", p.aciklama);
-    ekle(satir, "span", p.araclar);
-  }
+    const proje = ekle($("liste"), "details");
+    const bas = ekle(proje, "summary");
+    ekle(bas, "h3", p.ad);
+    ekle(bas, "p", p.aciklama);
+    ekle(bas, "span", p.araclar);
 
+    const detay = ekle(proje, "div", "", "detay");
+    for (const m of p.metin || []) ekle(detay, "p", m);
+    if (p.ekip) {
+      const ekip = ekle(detay, "p", "", "ekip");
+      ekle(ekip, "b", "Ekip: ");
+      ekip.append(p.ekip.join(", "));
+    }
+    let no = 0;
+    for (const [baslik, klasor, programlar] of p.gruplar || []) {
+      const grup = ekle(detay, "div", "", "grup");
+      ekle(grup, "h4", baslik);
+      const ol = ekle(grup, "ol");
+      ol.start = no + 1;
+      for (const [ad, ne] of programlar) {
+        const li = ekle(ol, "li");
+        li.style.setProperty("--i", no++);
+        const a = ekle(li, "a");
+        a.href = `${p.klasor}${klasor}/${ad}.java`;
+        ekle(a, "i", String(no));
+        ekle(a, "b", ad);
+        ekle(a, "span", ne);
+      }
+    }
+    const sira = ekle(detay, "div", "", "sira");
+    (p.dugmeler || []).forEach(([ad, adres], i) => { ekle(sira, "a", ad, i ? "dugme cam" : "dugme").href = adres; });
+  }
   const baglar = [
     ["E-posta gönder", ICERIK.eposta && "mailto:" + ICERIK.eposta],
     ["GitHub", ICERIK.github],
@@ -31,75 +56,141 @@ const ekle = (ust, etiket, yazi, sinif) => {
   if (!baglar.length) ekle($("baglantilar"), "p", "İletişim bağlantıları yakında burada.");
 }
 
-/* ---------- Kabarcık sıralama ---------- */
+/* ---------- Yatan ekran: kodu yazar, çıktısını gösterir ---------- */
 {
-  let dizi, adimlar, zaman, calisiyor = !sakin;
-  const kutu = $("cubuklar");
-  for (let i = 0; i < 9; i++) ekle(kutu, "i");
+  // Kodlar bebek-adimlari deposundaki programların main gövdeleri. "> " ile başlayan satır kullanıcının girdisi.
+  const programlar = [
+    {
+      ad: "Tahmin",
+      kod: `while (tahmin != HEDEF) {
+  tahmin = scanner.nextInt();
+  deneme++;
 
-  function* sirala(a) {
-    let kars = 0, deg = 0;
-    yield { k: "basla", kars, deg, son: a.length };
-    for (let son = a.length - 1; son > 0; son--) {
-      let degisti = false;
-      for (let j = 0; j < son; j++) {
-        kars++;
-        yield { k: "karsilastir", y: kars === 1 ? "basla" : "dongu", j, kars, deg, son: son + 1 };
-        const buyuk = a[j] > a[j + 1];
-        if (buyuk) {
-          [a[j], a[j + 1]] = [a[j + 1], a[j]];
-          deg++;
-          degisti = true;
-          yield { k: "degistir", y: "evet", j, kars, deg, son: son + 1 };
-        }
-        yield { k: "sonraki", y: buyuk ? "degisti" : "hayir", j, kars, deg, son: son + 1 };
-      }
-      if (!degisti) break;
-    }
-    yield { k: "bitti", y: "bitti", kars, deg, son: 0 };
+  if (tahmin < HEDEF) {
+    System.out.println("Daha buyuk");
+  } else if (tahmin > HEDEF) {
+    System.out.println("Daha kucuk");
   }
+}
+System.out.println("Bildin! Deneme: " + deneme);`,
+      cikti: ["> 50  Daha kucuk", "> 40  Daha buyuk", "> 42  Bildin! Deneme: 3"],
+    },
+    {
+      ad: "Faiz",
+      kod: `double tutar = 1000;
+int yil = 0;
 
-  const ciz = (d) => {
-    for (const e of document.querySelectorAll("#sema .acik")) e.classList.remove("acik");
-    $("k-" + d.k).classList.add("acik");
-    if (d.y) $("y-" + d.y).classList.add("acik");
-    [...kutu.children].forEach((c, i) => {
-      c.style.height = dizi[i] * 10 + "%";
-      c.className = i >= d.son ? "tamam" : d.j !== undefined && (i === d.j || i === d.j + 1) ? "bak" : "";
-    });
-    $("s-kars").textContent = d.kars;
-    $("s-deg").textContent = d.deg;
+while (tutar <= 2000) {
+  tutar = tutar * 1.07;
+  yil++;
+}
+
+System.out.println("Yil: " + yil);`,
+      cikti: ["Yil: 11"],
+    },
+    {
+      ad: "Merhaba",
+      kod: `String isim = "Burak Azık";
+System.out.println("Merhaba, " + isim + "!");
+System.out.println("Bu benim ilk Java dosyam.");`,
+      cikti: ["Merhaba, Burak Azık!", "Bu benim ilk Java dosyam."],
+    },
+  ];
+  const parcala = (kod) => kod
+    .split(/("[^"]*"|\b(?:String|double|int|while|if|else)\b|\b\d+(?:\.\d+)?\b)/)
+    .filter(Boolean)
+    .map((s) => [s, /^["\d]/.test(s) ? "d" : /^(String|double|int|while|if|else)$/.test(s) ? "k" : ""]);
+
+  let sira = 0, harf = 0, satir = 0, parcalar, zaman, calisiyor = !sakin;
+
+  const ciz = () => {
+    const p = programlar[sira];
+    const kod = $("kod");
+    kod.replaceChildren();
+    let kalan = harf;
+    for (const [s, sinif] of parcalar) {
+      if (kalan <= 0) break;
+      ekle(kod, "span", s.slice(0, kalan), sinif);
+      kalan -= s.length;
+    }
+    if (harf < p.kod.length) ekle(kod, "span", "", "imlec");
+    $("satirlar").textContent = p.kod.slice(0, harf).split("\n").map((_, i) => i + 1).join("\n");
+    $("komut").textContent = harf < p.kod.length ? "" : "$ java " + p.ad;
+    $("cikti").textContent = p.cikti.slice(0, satir).join("\n");
   };
 
   const ilerle = () => {
     clearTimeout(zaman);
-    const { value, done } = adimlar.next();
-    if (done) return karistir();
-    ciz(value);
-    if (calisiyor) zaman = setTimeout(ilerle, value.k === "bitti" ? 3200 : 430);
-  };
-
-  const karistir = () => {
-    dizi = [2, 3, 4, 5, 6, 7, 8, 9, 10];
-    for (let i = dizi.length - 1; i > 0; i--) {
-      const r = Math.floor(Math.random() * (i + 1));
-      [dizi[i], dizi[r]] = [dizi[r], dizi[i]];
+    const p = programlar[sira];
+    let bekle = 34;
+    if (harf < p.kod.length) {
+      harf++;
+      while (p.kod[harf] === " " && p.kod[harf - 1] === " ") harf++; // girintiyi tek vuruşta geç
+      if (harf >= p.kod.length) bekle = 700;
+    } else if (satir < p.cikti.length) {
+      satir++;
+      bekle = satir < p.cikti.length ? 650 : 3600;
+    } else {
+      return sec((sira + 1) % programlar.length);
     }
-    adimlar = sirala(dizi);
-    ilerle();
+    ciz();
+    if (calisiyor) zaman = setTimeout(ilerle, bekle);
   };
 
-  const dugme = () => { $("oynat").textContent = calisiyor ? "Duraklat" : "Başlat"; };
+  const sec = (i) => {
+    clearTimeout(zaman);
+    sira = i;
+    parcalar = parcala(programlar[i].kod);
+    // Duraklatılmışken seçilen program yazılmadan, tamamlanmış görünür.
+    harf = calisiyor ? 0 : programlar[i].kod.length;
+    satir = calisiyor ? 0 : programlar[i].cikti.length;
+    [...$("sekmeler").children].forEach((b, n) => b.setAttribute("aria-pressed", n === i));
+    ciz();
+    if (calisiyor) zaman = setTimeout(ilerle, 400);
+  };
+
+  programlar.forEach((p, i) => {
+    const b = ekle($("sekmeler"), "button", p.ad);
+    b.type = "button";
+    b.onclick = () => sec(i);
+  });
+
+  const dugme = () => { $("oynat").textContent = calisiyor ? "Duraklat" : "Devam et"; };
   $("oynat").onclick = () => {
     calisiyor = !calisiyor;
     dugme();
     if (calisiyor) ilerle(); else clearTimeout(zaman);
   };
-  $("karistir").onclick = karistir;
   dugme();
-  karistir();
-}
+  sec(0);
 
+  // Yatış: kendi kendine sallanır; fare ekranın üstündeyken fareyi izler.
+  const ekran = $("ekran"), sahne = ekran.parentElement;
+  if (!sakin) {
+    let x = 4, y = -12, sure = 0, once = 0, fare = null;
+    sahne.addEventListener("pointermove", (e) => {
+      if (e.pointerType === "touch") return;
+      const r = sahne.getBoundingClientRect();
+      fare = [(e.clientX - r.left) / r.width * 2 - 1, (e.clientY - r.top) / r.height * 2 - 1];
+    }, { passive: true });
+    sahne.addEventListener("pointerleave", () => { fare = null; });
+    const salla = (ms) => {
+      const dt = Math.min(ms - once, 50);
+      once = ms;
+      if (calisiyor && !fare) sure += dt / 1000;
+      const genis = innerWidth > 860 ? 17 : 9;
+      const hy = fare ? fare[0] * genis * 0.8 : -Math.cos(sure * 0.75) * genis;
+      const hx = fare ? -fare[1] * 8 : 3 + Math.sin(sure * 0.5) * 3;
+      const k = 1 - Math.exp(-dt / 180);
+      x += (hx - x) * k;
+      y += (hy - y) * k;
+      ekran.style.setProperty("--x", x.toFixed(2) + "deg");
+      ekran.style.setProperty("--y", y.toFixed(2) + "deg");
+      requestAnimationFrame(salla);
+    };
+    requestAnimationFrame(salla);
+  }
+}
 /* ---------- İkili arama ---------- */
 {
   const ara = () => {
