@@ -129,9 +129,16 @@ main > section:not(.kahraman) { padding-block: clamp(56px, 8vw, 120px); }
 #liste summary:is(:hover, :focus-visible) :is(p, span), #liste summary:is(:hover, :focus-visible)::after { color: var(--koyu); }
 
 .detay { padding: 26px clamp(18px, 3vw, 36px) 36px; }
-.detay > p { max-width: 40em; font-size: 19px; }
-.detay > p + p { margin-top: 14px; }
-.detay .ekip b { color: var(--yazi); }
+.detay > p { max-width: 42em; }
+#liste .giris-yazi { max-width: 34em; font-size: clamp(20px, 2vw, 26px); line-height: 1.4; color: var(--yazi); }
+.gorseller { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-bottom: 30px; }
+.gorseller img { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--cizgi); }
+.detay dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 32px; margin: 30px 0; }
+.detay dt { font-weight: 600; font-size: 19px; }
+.detay dd { margin: 6px 0 0; color: #c9ddd2; }
+.ozellikler dt { color: var(--lime); }
+.detay .ekip { padding-top: 26px; border-top: 1px solid var(--cizgi); }
+.ekip dd { margin-top: 2px; }
 .detay .sira { margin-top: 28px; }
 .grup { display: grid; grid-template-columns: 9em minmax(0, 1fr); gap: 8px 28px; }
 .grup + .grup { margin-top: 28px; }
@@ -176,10 +183,11 @@ footer { display: flex; justify-content: space-between; gap: 20px; padding-block
   #liste summary > * { grid-column: 1; }
   #liste summary::after { grid-area: 1 / 2; }
   #liste summary span { text-align: start; }
-  .grup { grid-template-columns: minmax(0, 1fr); }
+  .grup, .detay dl { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 640px) {
   nav { display: none; }
+  .gorseller { grid-template-columns: minmax(0, 1fr); }
   .grup a { grid-template-columns: 1.6em minmax(0, 1fr); padding-inline: 0; }
   .grup a span { grid-column: 2; }
   #adimlar li { grid-template-columns: 2em minmax(0, 1fr) 6.2em; gap: 8px; }

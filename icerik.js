@@ -22,17 +22,30 @@ const ICERIK = {
   instagram: "",
 
   // Yeni proje eklemek için bir { ... } bloğunu kopyalayıp altına yapıştır.
-  // Projeye tıklanınca metin, ekip, gruplar ve dugmeler açılır; kullanmadığını silebilirsin.
+  // Projeye tıklanınca gorseller, metin, ozellikler, ekip, son, gruplar ve dugmeler açılır; kullanmadığını silebilirsin.
   projeler: [
     {
       ad: "Harput: Casusun Kaçışı",
-      aciklama: "Tarayıcıda oynanan 3D kaçış oyunu. Yarışmada 3. olduk.",
+      aciklama: "Kuşatma altındaki Harput Kalesi'nden kaçmaya çalıştığın 3D gizlilik oyunu. Yarışmada 3. olduk.",
       araclar: "JavaScript, Three.js",
-      metin: [
-        "Yıl 1234, Harput Kalesi kuşatma altında ve sen zindandasın. Gün doğmadan üç anahtarı bulup nöbetçilere yakalanmadan kaleden çıkman gerekiyor.",
-        "Oyunu üç kişilik bir ekiple yaptık ve katıldığımız yarışmada 3. olduk. Kurulum istemiyor, bilgisayarda tarayıcıdan açılıyor. Kulaklıkla oynamanı öneririm.",
+      gorseller: [
+        ["harput-kapak.jpg", "Oyunun açılış ekranı: gece vakti kuşatma altındaki Harput Kalesi"],
+        ["harput-taht.jpg", "Oyundan bir an: Marcus taht odasında gizli düzeneği arıyor"],
       ],
-      ekip: ["Burak Azık", "Ali Coşkun", "Yusuf Burak Meydan"],
+      metin: [
+        "Yıl 1234. Mancınıklar Harput Kalesi'ni dövüyor, sen zindanda zincirlisin. Gün doğmasına sekiz dakika var. Zincirini kır, üç anahtarı bul ve güneş surlara vurmadan kaleden çık.",
+      ],
+      ozellikler: [
+        ["Gölgede kal", "Nöbetçiler seni ışıkta görür. Gölgede eğilirsen kaybolursun, çıraları üfleyip kendi gölgeni de yaratabilirsin."],
+        ["Kuşatmayı kullan", "Gülle düşünce nöbetçiler birkaç saniye oraya bakar, geçmek için tam o an var. Zayıf duvarları da mancınığa yıktırırsın."],
+        ["Süt ışığıyla bak", "Efsaneye göre kalenin harcına süt katılmış. Süt ışığı o harcı parlatır, gizli işaretleri ve duvarın arkasındaki nöbetçileri gösterir."],
+      ],
+      ekip: [
+        ["Burak Azık", "Görsel tasarım, prompt mühendisliği"],
+        ["Ali Coşkun", "Müzik, ses ve animasyon"],
+        ["Yusuf Burak Meydan", "Senaryo, prompt mühendisliği"],
+      ],
+      son: "Hikâye kurgu, ama 1234'teki gerçek Harput kuşatmasından esinleniyor. Yaparken yapay zekâ araçlarından da yararlandık. Bilgisayarda, kulaklıkla oynamanı öneririm.",
       dugmeler: [
         ["Oyunu oyna", "https://sagsoldirsek.vercel.app/"],
         ["Kodlarına bak", "https://github.com/alicoskun1/Harput-Casusun-Kacisi-v3.0"],

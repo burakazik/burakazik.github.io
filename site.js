@@ -28,12 +28,23 @@ const ekle = (ust, etiket, yazi, sinif) => {
     ekle(bas, "span", p.araclar);
 
     const detay = ekle(proje, "div", "", "detay");
-    for (const m of p.metin || []) ekle(detay, "p", m);
-    if (p.ekip) {
-      const ekip = ekle(detay, "p", "", "ekip");
-      ekle(ekip, "b", "Ekip: ");
-      ekip.append(p.ekip.join(", "));
+    if (p.gorseller) {
+      const kare = ekle(detay, "div", "", "gorseller");
+      for (const [src, alt] of p.gorseller) Object.assign(ekle(kare, "img"), { alt, loading: "lazy", width: 1280, height: 720, src });
     }
+    for (const m of p.metin || []) ekle(detay, "p", m, "giris-yazi");
+    const ikili = (liste, sinif) => {
+      if (!liste) return;
+      const dl = ekle(detay, "dl", "", sinif);
+      for (const [ad, deger] of liste) {
+        const satir = ekle(dl, "div");
+        ekle(satir, "dt", ad);
+        ekle(satir, "dd", deger);
+      }
+    };
+    ikili(p.ozellikler, "ozellikler");
+    ikili(p.ekip, "ekip");
+    if (p.son) ekle(detay, "p", p.son);
     let no = 0;
     for (const [baslik, klasor, programlar] of p.gruplar || []) {
       const grup = ekle(detay, "div", "", "grup");
