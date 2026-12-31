@@ -195,15 +195,20 @@ input[type=range] { width: 100%; height: 44px; accent-color: var(--vurgu); curso
 .alinti q { display: block; margin-bottom: 8px; font: italic 400 26px/1.3 "Newsreader", Georgia, serif; color: var(--yazi); quotes: "“" "”"; }
 .alinti a { color: var(--vurgu); text-decoration: underline; text-underline-offset: 3px; }
 
-#nehir { display: grid; gap: 14px; background: linear-gradient(90deg, var(--yuz) 38%, #0f4f5c 38% 62%, var(--yuz) 62%); }
-#nehir div { position: relative; height: 68px; }
-#nehir button {
-  position: absolute; inset-block: 0; left: 0; width: 34%; justify-content: center; gap: 8px; padding: 0 6px;
-  border-radius: 16px; transition: left .7s cubic-bezier(.3, .8, .3, 1);
-}
-#nehir button.karsi { left: 66%; }
-#nehir span { font-size: 28px; line-height: 1; }
-
+#nehir { aspect-ratio: 640 / 480; padding: 0; container-type: inline-size; }
+.manzara { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 23px; }
+.dalga { animation: dalga 5s ease-in-out infinite alternate; }
+@keyframes dalga { from { transform: translateX(-9px); } to { transform: translateX(9px); } }
+#nehir button, .kayik { position: absolute; translate: -50% -100%; transition: left .3s ease-in-out, top .3s ease-in-out; }
+.kayik { width: 23%; z-index: 95; pointer-events: none; }
+.kayik svg { display: block; width: 100%; }
+#nehir button { display: block; width: 14.5%; min-height: 0; padding: 0; background: none; border-radius: 12px; }
+#nehir button svg { display: block; width: 100%; overflow: visible; filter: drop-shadow(0 4px 3px rgb(0 0 0 / .4)); transition: transform .2s; transform-origin: 50% 100%; }
+#nehir button:hover svg { transform: scale(1.09); }
+#nehir button span { display: block; font-size: clamp(11px, 2.7cqi, 15px); line-height: 1.5; text-align: center; text-shadow: 0 1px 4px #000, 0 0 2px #000; transition: opacity .2s; }
+#nehir .kayikta span { opacity: 0; }
+#nehir .yendi { opacity: .25; filter: grayscale(1); }
+#nehir .yendi svg { transform: rotate(-14deg) scale(.8); }
 .tasma p { margin: 0; }
 .deney .tasma output { display: block; margin: 6px 0 26px; font-size: clamp(30px, 4.4vw, 54px); font-weight: 600; letter-spacing: -.02em; line-height: 1.1; }
 .deney .tasma .eksi { color: #ff7466; }

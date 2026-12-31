@@ -275,14 +275,46 @@ document.querySelectorAll(".deney").forEach((d, i) => {
 });
 /* ---------- Nehir bulmacası ---------- */
 {
-  // Durum 4 bit: çiftçi 1, tilki 2, tavuk 4, mısır 8. Bit 1 ise karşı kıyıda.
-  const kisiler = [["Çiftçi", "🧑‍🌾", 1], ["Tilki", "🦊", 2], ["Tavuk", "🐔", 4], ["Mısır", "🌽", 8]];
-  let durum, hamle, bitti, zaman;
+  const manzara = `<svg class="manzara" viewBox="0 0 640 460" preserveAspectRatio="none" aria-hidden="true">
+<defs>
+<linearGradient id="n-gok" x2="0" y2="1"><stop stop-color="#0a1530"/><stop offset="1" stop-color="#2d5f92"/></linearGradient>
+<linearGradient id="n-su" x2="0" y2="1"><stop stop-color="#5fa9d6"/><stop offset=".35" stop-color="#2873a8"/><stop offset="1" stop-color="#12456f"/></linearGradient>
+<linearGradient id="n-cim" x2="0" y2="1"><stop stop-color="#2f6a58"/><stop offset="1" stop-color="#173f37"/></linearGradient>
+<radialGradient id="n-ay"><stop offset=".35" stop-color="#f6f0d8" stop-opacity=".45"/><stop offset="1" stop-color="#f6f0d8" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="640" height="170" fill="url(#n-gok)"/>
+<g fill="#dcecff"><circle cx="60" cy="38" r="1.6"/><circle cx="130" cy="72" r="1.2"/><circle cx="190" cy="28" r="1.8"/><circle cx="262" cy="60" r="1.2"/><circle cx="330" cy="26" r="1.5"/><circle cx="410" cy="66" r="1.2"/><circle cx="590" cy="30" r="1.6"/><circle cx="556" cy="96" r="1.2"/></g>
+<circle cx="478" cy="58" r="62" fill="url(#n-ay)"/><circle cx="478" cy="58" r="23" fill="#f6f0d8"/><circle cx="470" cy="52" r="5" fill="#e2dabb"/><circle cx="486" cy="66" r="3.5" fill="#e2dabb"/>
+<path d="M0 128Q70 84 150 118T320 122T470 108T640 122V170H0z" fill="#1d466f"/>
+<path d="M0 146Q90 116 190 142T400 140T640 138V175H0z" fill="#173a58"/>
+<path d="M0 154Q160 144 320 154T640 152V460H0z" fill="url(#n-cim)"/>
+<g fill="#123a38"><path d="M30 168l18-52 18 52zM36 146l12-42 12 42zM76 172l14-42 14 42zM81 154l9-32 9 32zM566 170l18-54 18 54zM572 148l12-42 12 42zM532 172l13-38 13 38z"/></g>
+<path d="M276 154C262 210 236 250 214 300S176 400 160 460H480C464 400 448 350 426 300S378 210 364 154z" fill="#d5b27a"/>
+<path d="M283 154C270 210 246 250 225 300S188 400 173 460H467C452 400 437 350 415 300S370 210 357 154z" fill="url(#n-su)"/>
+<g class="dalga" fill="none" stroke="#c9e9ff" stroke-width="3" stroke-linecap="round" opacity=".5"><path d="M300 196h26M330 226h34M268 256h30M352 288h38M244 316h36M306 340h44M222 398h46M372 412h48M288 440h52"/></g>
+<g stroke="#4f9a76" stroke-width="3" stroke-linecap="round" fill="none"><path d="M26 214l-5-11M28 214v-13M30 214l5-11M176 222l-4-9M178 222v-11M180 222l4-9M118 440l-5-12M120 440v-14M122 440l5-12M610 216l-5-11M612 216v-13M614 216l5-11M468 226l-4-9M470 226v-11M472 226l4-9M520 438l-5-12M522 438v-14M524 438l5-12"/></g>
+</svg>`;
+  const ciftci = `<path d="M36 90h12v14H33q0-6 3-6zM52 90h12v8q3 0 3 6H52z" fill="#3b2a22"/><path d="M31 62h38l-3 32H52l-2-14-2 14H34z" fill="#3d6cb0"/><path d="M50 51q-18 1-25 10l-5 22 9 3 6-16v10h30V70l6 16 9-3-5-22q-7-9-25-10z" fill="#d8584b"/><path d="M38 66h24v16H38zM38 66l-3-13M62 66l3-13" fill="#3d6cb0" stroke="#3d6cb0" stroke-width="4"/><circle cx="24" cy="86" r="5" fill="#eeb68a"/><circle cx="76" cy="86" r="5" fill="#eeb68a"/><path d="M34 34q0 23 16 23t16-23z" fill="#eeb68a"/><path d="M35 41q2 18 15 18t15-18q-5 5-9 3-6-3-12 0-4 2-9-3z" fill="#7a4a2b"/><path d="M45 49q5 4 10 0" stroke="#fff1e2" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="43" cy="37" r="2.2" fill="#24170f"/><circle cx="57" cy="37" r="2.2" fill="#24170f"/><ellipse cx="50" cy="30" rx="30" ry="6.5" fill="#d9a441"/><path d="M34 29q1-19 16-19t16 19q-16 5-32 0z" fill="#efc463"/><path d="M34 25q16 5 32 0v4q-16 5-32 0z" fill="#9b4a2f"/>`;
+  const tilki = `<path d="M38 98Q4 98 7 66q3-20 20-18-4 20 16 34z" fill="#e2722c"/><path d="M7 66q3-20 20-18-2 9 1 16-10 8-21 2z" fill="#fff3e2"/><path d="M34 104q-6-32 12-46h20q12 18 8 46z" fill="#ea7f35"/><path d="M47 62q8 22 5 42h14q6-24-2-42z" fill="#fff3e2"/><path d="M44 96h12v8H42q0-5 2-8zM62 96h12q3 3 3 8H62z" fill="#3a2420"/><path d="M29 34 31 6l20 17zM77 34 75 6 55 23z" fill="#ea7f35"/><path d="M34 26l1-12 9 8zM72 26l-1-12-9 8z" fill="#3a2420"/><path d="M27 32q26-20 52 0 0 19-26 33-26-14-26-33z" fill="#ea7f35"/><path d="M27 34q15 3 21 18l5 13q-25-12-26-31zM79 34q-15 3-21 18l-5 13q25-12 26-31z" fill="#fff3e2"/><ellipse cx="53" cy="61" rx="4.6" ry="3.6" fill="#24170f"/><circle cx="43" cy="40" r="3" fill="#24170f"/><circle cx="63" cy="40" r="3" fill="#24170f"/><circle cx="44" cy="39" r="1" fill="#fff"/><circle cx="64" cy="39" r="1" fill="#fff"/>`;
+  const tavuk = `<path d="M44 90v13m-7 1 7-5 7 5M60 90v13m-7 1 7-5 7 5" stroke="#f0a42e" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 66Q6 46 12 30q8 4 12 12 1-10 8-14 6 12 6 24z" fill="#e9dcc3"/><path d="M17 58q12 6 24-2 14-4 15-20 2-14 15-14 14 1 14 20 2 50-34 51-34-1-34-35z" fill="#fdf7ea"/><path d="M32 64q18-8 32 8-10 16-26 9-7-7-6-17z" fill="#e3d3b5"/><path d="M40 70q9-2 16 5M42 77q6 0 10 3" stroke="#c9b48e" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M61 25q-4-12 5-10 1-10 8-4 8-5 8 5 7 1 2 12-11-8-23-3z" fill="#df453d"/><path d="M84 36l13 5-13 6z" fill="#f0a42e"/><path d="M82 47q7 2 4 11-7 0-7-10z" fill="#df453d"/><circle cx="75" cy="37" r="3" fill="#24170f"/><circle cx="76" cy="36" r="1" fill="#fff"/>`;
+  const misir = `<path d="M50 6q19 10 19 50 0 34-19 38-19-4-19-38 0-40 19-50z" fill="#f6c640"/><g stroke="#d99a1f" stroke-width="1.8" fill="none"><path d="M44 9q-6 40 0 84M56 9q6 40 0 84M37 20q-4 34 1 66M63 20q4 34-1 66"/><path d="M38 20q12 5 24 0M34 30q16 6 32 0M32 40q18 6 36 0M31 50q19 6 38 0M31 60q19 6 38 0M32 70q18 6 36 0"/></g><path d="M43 14q-5 14-6 30" stroke="#fff0b0" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/><path d="M50 105Q8 96 17 38q26 22 33 67z" fill="#58a548"/><path d="M50 105q42-9 33-67-26 22-33 67z" fill="#458c3b"/><path d="M50 105q-17-20 0-46 17 26 0 46z" fill="#79c463"/><path d="M23 50q14 22 25 50M77 50q-14 22-25 50" stroke="#2f6f2d" stroke-width="1.6" fill="none"/>`;
+  const kayikResmi = `<svg viewBox="0 0 160 62" aria-hidden="true"><path d="M112 40 150 2" stroke="#d9b27c" stroke-width="5" stroke-linecap="round"/><path d="M104 40l12 1-7 16q-7 3-10-3z" fill="#d9b27c"/><ellipse cx="80" cy="54" rx="66" ry="6" fill="#0a2c49" opacity=".5"/><path d="M4 14q76 18 152 0-8 36-36 42H40Q12 50 4 14z" fill="#8a5631"/><path d="M4 14q76 18 152 0l-3 9q-73 17-146 0z" fill="#b87b49"/><path d="M14 36q66 14 132 0M24 47q56 9 112 0" stroke="#6a3f22" stroke-width="2.4" fill="none"/></svg>`;
+
+  // Durum 4 bit: çiftçi 1, tilki 2, tavuk 4, mısır 8. Bit 1 ise karşı kıyıda. x, y: kıyıdaki yeri (%).
+  const kisiler = [
+    { ad: "Çiftçi", bit: 1, resim: ciftci, x: 20, y: 93 },
+    { ad: "Tilki", bit: 2, resim: tilki, x: 8.5, y: 65 },
+    { ad: "Tavuk", bit: 4, resim: tavuk, x: 8.5, y: 97 },
+    { ad: "Mısır", bit: 8, resim: misir, x: 22, y: 63 },
+  ];
+  let durum, hamle, bitti, mesgul, oyun = 0;
+  const bekle = (ms) => new Promise((r) => setTimeout(r, sakin ? 0 : ms));
 
   const ayni = (d, a, b) => !(d & a) === !(d & b);
-  const yenen = (d) => ayni(d, 4, 1) ? "" : ayni(d, 2, 4) ? "Tilki tavuğu yedi." : ayni(d, 4, 8) ? "Tavuk mısırı yedi." : "";
+  // Çiftçinin olmadığı kıyıda biri yenirse: [yazı, yenenin sırası]
+  const yenen = (d) => ayni(d, 4, 1) ? null : ayni(d, 2, 4) ? ["Tilki tavuğu yedi.", 2] : ayni(d, 4, 8) ? ["Tavuk mısırı yedi.", 3] : null;
   // Çiftçi tek başına ya da yanındaki biriyle geçer.
-  const hamleler = (d) => kisiler.filter(([, , bit]) => ayni(d, bit, 1)).map(([, , bit]) => d ^ (bit | 1));
+  const hamleler = (d) => kisiler.filter(({ bit }) => ayni(d, bit, 1)).map(({ bit }) => d ^ (bit | 1));
 
   // Genişlik öncelikli arama: en kısa yolu bulur.
   const coz = (bas) => {
@@ -296,55 +328,82 @@ document.querySelectorAll(".deney").forEach((d, i) => {
     return yol;
   };
 
-  const dugmeler = kisiler.map(([ad, resim, bit]) => {
-    const b = ekle(ekle($("nehir"), "div"), "button");
-    b.type = "button";
-    ekle(b, "span", resim).setAttribute("aria-hidden", "true");
-    b.append(ad);
-    b.onclick = () => {
-      clearTimeout(zaman);
-      if (bitti) return;
-      if (!ayni(durum, bit, 1)) { $("nehir-durum").textContent = "Çiftçi diğer kıyıda, önce onu geri getir."; return; }
-      gec(durum ^ (bit | 1));
+  $("nehir").innerHTML = manzara;
+  const kayik = ekle($("nehir"), "div", "", "kayik");
+  kayik.innerHTML = kayikResmi;
+  for (const k of kisiler) {
+    k.dugme = ekle($("nehir"), "button");
+    k.dugme.type = "button";
+    k.dugme.innerHTML = `<svg viewBox="0 0 100 106" aria-hidden="true">${k.resim}</svg>`;
+    ekle(k.dugme, "span", k.ad);
+    k.dugme.onclick = () => {
+      if (bitti || mesgul) return;
+      if (!ayni(durum, k.bit, 1)) { $("nehir-durum").textContent = "Çiftçi diğer kıyıda, önce onu geri getir."; return; }
+      gec(durum ^ (k.bit | 1));
     };
-    return b;
-  });
+  }
 
-  const ciz = (yazi) => {
-    kisiler.forEach(([ad, , bit], i) => {
-      dugmeler[i].classList.toggle("karsi", !!(durum & bit));
-      dugmeler[i].setAttribute("aria-label", `${ad}, ${durum & bit ? "karşı" : "bu"} kıyıda`);
-    });
-    $("nehir-durum").textContent = yazi;
+  const koy = (e, x, y, ms) => {
+    e.style.transitionDuration = ms + "ms";
+    e.style.left = x + "%";
+    e.style.top = y + "%";
   };
-  const gec = (yeni) => {
+  const kayikX = (karsi) => (karsi ? 61.5 : 38.5);
+  const kiyiyaKoy = (k, ms) => {
+    const karsi = durum & k.bit;
+    koy(k.dugme, karsi ? 100 - k.x : k.x, k.y, ms);
+    k.dugme.style.zIndex = Math.round(k.y);
+    k.dugme.classList.remove("kayikta");
+    k.dugme.setAttribute("aria-label", `${k.ad}, ${karsi ? "karşı" : "bu"} kıyıda`);
+  };
+
+  const gec = async (yeni) => {
+    const bu = oyun;
+    mesgul = true;
+    const binenler = kisiler.filter(({ bit }) => (durum ^ yeni) & bit);
+    const yerles = (karsi, ms) => {
+      koy(kayik, kayikX(karsi), 90, ms);
+      binenler.forEach((k, i) => koy(k.dugme, kayikX(karsi) + (binenler.length === 1 ? 0 : i ? 4.6 : -4.6), 88, ms));
+    };
+    for (const k of binenler) { k.dugme.classList.add("kayikta"); k.dugme.style.zIndex = 94; }
+    yerles(durum & 1, 320);
+    await bekle(340);
+    if (bu !== oyun) return;
+    yerles(yeni & 1, 800);
+    await bekle(820);
+    if (bu !== oyun) return;
     durum = yeni;
     hamle++;
+    for (const k of binenler) kiyiyaKoy(k, 320);
     const kayip = yenen(durum);
     bitti = !!kayip || durum === 15;
-    ciz(kayip ? `${kayip} Baştan dene.`
+    if (kayip) kisiler[kayip[1]].dugme.classList.add("yendi");
+    $("nehir-durum").textContent = kayip ? `${kayip[0]} Baştan dene.`
       : durum === 15 ? `${hamle} hamlede hepsi karşıda!${hamle === 7 ? " Bundan kısa yol yok." : " 7 hamlede de oluyor."}`
-      : `Hamle: ${hamle}`);
+      : `Hamle: ${hamle}`;
+    await bekle(340);
+    if (bu === oyun) mesgul = false;
   };
   const bas = () => {
-    clearTimeout(zaman);
+    oyun++;
     durum = hamle = 0;
-    bitti = false;
-    ciz("Hamle: 0");
+    bitti = mesgul = false;
+    koy(kayik, kayikX(0), 90, 300);
+    for (const k of kisiler) { k.dugme.classList.remove("yendi"); kiyiyaKoy(k, 300); }
+    $("nehir-durum").textContent = "Hamle: 0";
   };
   $("nehir-bas").onclick = bas;
-  $("nehir-coz").onclick = () => {
+  $("nehir-coz").onclick = async () => {
     bas();
-    const yol = coz(durum);
-    const adim = () => {
-      gec(yol.shift());
-      if (yol.length) zaman = setTimeout(adim, 1000);
-    };
-    zaman = setTimeout(adim, 400);
+    const bu = oyun;
+    await bekle(400);
+    for (const adim of coz(0)) {
+      if (bu !== oyun) return;
+      await gec(adim);
+    }
   };
   bas();
 }
-
 /* ---------- int taşması ---------- */
 {
   const EN_BUYUK = 2147483647;
