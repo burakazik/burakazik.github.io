@@ -169,6 +169,42 @@ input[type=range] { width: 100%; height: 44px; accent-color: var(--lime); cursor
 #adimlar span { font-size: 15px; color: var(--soluk); }
 #adimlar .buldu span { color: var(--lime); font-weight: 600; }
 
+#deney-sec { margin-block: 30px 40px; }
+#deney-sec [aria-pressed=true] { background: var(--lime); color: var(--koyu); }
+.deney { min-height: 440px; }
+.deney[hidden] { display: none; }
+.deney h3 { font-size: clamp(28px, 3vw, 40px); line-height: 1.08; font-weight: 600; letter-spacing: -.025em; text-wrap: balance; }
+.deney .sira { margin-top: 26px; }
+.deney .durum { color: var(--yazi); font-size: 21px; font-weight: 600; min-height: 1.55em; }
+.alinti { margin-top: 44px; color: var(--soluk); max-width: 46em; }
+.alinti q { display: block; margin-bottom: 8px; font: italic 400 26px/1.3 "Newsreader", Georgia, serif; color: var(--yazi); quotes: "“" "”"; }
+.alinti a { color: var(--lime); text-decoration: underline; text-underline-offset: 3px; }
+
+#nehir { display: grid; gap: 14px; background: linear-gradient(90deg, var(--cam) 38%, #0f4f5c 38% 62%, var(--cam) 62%); }
+#nehir div { position: relative; height: 68px; }
+#nehir button {
+  position: absolute; inset-block: 0; left: 0; width: 34%; justify-content: center; gap: 8px; padding: 0 6px;
+  border-radius: 16px; transition: left .7s cubic-bezier(.3, .8, .3, 1);
+}
+#nehir button.karsi { left: 66%; }
+#nehir span { font-size: 28px; line-height: 1; }
+
+.tasma p { margin: 0; }
+.deney .tasma output { display: block; margin: 6px 0 26px; font-size: clamp(30px, 4.4vw, 54px); font-weight: 600; letter-spacing: -.02em; line-height: 1.1; }
+.deney .tasma .eksi { color: #ff9a7a; }
+#bitler { display: grid; grid-template-columns: repeat(16, minmax(0, 1fr)); gap: 5px; margin-bottom: 24px; }
+#bitler i { font-style: normal; font-size: 15px; line-height: 34px; text-align: center; border-radius: 6px; background: #0e211b; color: var(--soluk); }
+#bitler .bir { background: #1f6d5c; color: var(--yazi); }
+
+#pi { display: block; width: min(100%, 420px); height: auto; margin-inline: auto; background: #06130f; }
+
+.ebob .durum { margin: 0 0 20px; }
+#ebob-yaris > div { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; margin-bottom: 18px; }
+#ebob-yaris b { color: var(--lime); }
+#ebob-yaris div div { grid-column: 1 / -1; height: 16px; border-radius: 6px; background: #0e211b; }
+#ebob-yaris i { display: block; height: 100%; min-width: 4px; border-radius: 6px; background: var(--lime); }
+#ebob-adimlar { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5em, 1fr)); gap: 4px 16px; min-height: 9em; align-content: start; color: var(--soluk); font-variant-numeric: tabular-nums; }
+
 main > #iletisim { padding-block: 40px 56px; }
 .iletisim {
   padding: clamp(56px, 8vw, 112px) clamp(22px, 5vw, 72px);
@@ -194,6 +230,7 @@ footer { display: flex; justify-content: space-between; gap: 20px; padding-block
   .grup, .detay dl { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 640px) {
+  #bitler { grid-template-columns: repeat(8, minmax(0, 1fr)); }
   nav { display: none; }
   .gorseller { grid-template-columns: minmax(0, 1fr); }
   .grup a { grid-template-columns: 1.6em minmax(0, 1fr); padding-inline: 0; }

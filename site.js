@@ -252,6 +252,186 @@ System.out.println("Bu benim ilk Java dosyam.");`,
   ara();
 }
 
+/* ---------- Deney seçici ---------- */
+{
+  const deneyler = [...document.querySelectorAll(".deney")];
+  const goster = (n) => {
+    deneyler.forEach((d, i) => { d.hidden = i !== n; });
+    [...$("deney-sec").children].forEach((b, i) => b.setAttribute("aria-pressed", i === n));
+  };
+  deneyler.forEach((d, i) => {
+    const b = ekle($("deney-sec"), "button", d.dataset.ad);
+    b.type = "button";
+    b.onclick = () => goster(i);
+  });
+  goster(0);
+}
+
+/* ---------- Nehir bulmacası ---------- */
+{
+  // Durum 4 bit: çiftçi 1, tilki 2, tavuk 4, mısır 8. Bit 1 ise karşı kıyıda.
+  const kisiler = [["Çiftçi", "🧑‍🌾", 1], ["Tilki", "🦊", 2], ["Tavuk", "🐔", 4], ["Mısır", "🌽", 8]];
+  let durum, hamle, bitti, zaman;
+
+  const ayni = (d, a, b) => !(d & a) === !(d & b);
+  const yenen = (d) => ayni(d, 4, 1) ? "" : ayni(d, 2, 4) ? "Tilki tavuğu yedi." : ayni(d, 4, 8) ? "Tavuk mısırı yedi." : "";
+  // Çiftçi tek başına ya da yanındaki biriyle geçer.
+  const hamleler = (d) => kisiler.filter(([, , bit]) => ayni(d, bit, 1)).map(([, , bit]) => d ^ (bit | 1));
+
+  // Genişlik öncelikli arama: en kısa yolu bulur.
+  const coz = (bas) => {
+    const onceki = new Map([[bas, null]]);
+    for (const d of onceki.keys()) { // gezilirken eklenen durumlar da sırayla gelir
+      if (d === 15) break;
+      for (const y of hamleler(d)) if (!yenen(y) && !onceki.has(y)) onceki.set(y, d);
+    }
+    const yol = [];
+    for (let d = 15; d !== bas; d = onceki.get(d)) yol.unshift(d);
+    return yol;
+  };
+
+  const dugmeler = kisiler.map(([ad, resim, bit]) => {
+    const b = ekle(ekle($("nehir"), "div"), "button");
+    b.type = "button";
+    ekle(b, "span", resim).setAttribute("aria-hidden", "true");
+    b.append(ad);
+    b.onclick = () => {
+      clearTimeout(zaman);
+      if (bitti) return;
+      if (!ayni(durum, bit, 1)) { $("nehir-durum").textContent = "Çiftçi diğer kıyıda, önce onu geri getir."; return; }
+      gec(durum ^ (bit | 1));
+    };
+    return b;
+  });
+
+  const ciz = (yazi) => {
+    kisiler.forEach(([ad, , bit], i) => {
+      dugmeler[i].classList.toggle("karsi", !!(durum & bit));
+      dugmeler[i].setAttribute("aria-label", `${ad}, ${durum & bit ? "karşı" : "bu"} kıyıda`);
+    });
+    $("nehir-durum").textContent = yazi;
+  };
+  const gec = (yeni) => {
+    durum = yeni;
+    hamle++;
+    const kayip = yenen(durum);
+    bitti = !!kayip || durum === 15;
+    ciz(kayip ? `${kayip} Baştan dene.`
+      : durum === 15 ? `${hamle} hamlede hepsi karşıda!${hamle === 7 ? " Bundan kısa yol yok." : " 7 hamlede de oluyor."}`
+      : `Hamle: ${hamle}`);
+  };
+  const bas = () => {
+    clearTimeout(zaman);
+    durum = hamle = 0;
+    bitti = false;
+    ciz("Hamle: 0");
+  };
+  $("nehir-bas").onclick = bas;
+  $("nehir-coz").onclick = () => {
+    bas();
+    const yol = coz(durum);
+    const adim = () => {
+      gec(yol.shift());
+      if (yol.length) zaman = setTimeout(adim, 1000);
+    };
+    zaman = setTimeout(adim, 400);
+  };
+  bas();
+}
+
+/* ---------- int taşması ---------- */
+{
+  const EN_BUYUK = 2147483647;
+  let sayi;
+  const bitler = Array.from({ length: 32 }, () => ekle($("bitler"), "i"));
+  const ciz = () => {
+    $("tasma-sayi").textContent = sayi.toLocaleString("tr-TR");
+    $("tasma-sayi").classList.toggle("eksi", sayi < 0);
+    const ikili = (sayi >>> 0).toString(2).padStart(32, "0");
+    bitler.forEach((b, i) => { b.textContent = ikili[i]; b.className = ikili[i] === "1" ? "bir" : ""; });
+    $("tasma-not").textContent = sayi < 0 ? "Taştı! En baştaki bit 1 olunca sayı eksi sayılıyor."
+      : sayi === EN_BUYUK ? "int'e sığan en büyük sayı bu. Bir kez daha bas."
+      : `Sınıra ${EN_BUYUK - sayi} kaldı.`;
+  };
+  $("tasma-ekle").onclick = () => { sayi = (sayi + 1) | 0; ciz(); }; // | 0: Java'daki int gibi 32 bitte tutar
+  $("tasma-bas").onclick = () => { sayi = EN_BUYUK - 3; ciz(); };
+  $("tasma-bas").click();
+}
+
+/* ---------- Monte Carlo ile pi ---------- */
+{
+  const c = $("pi").getContext("2d");
+  const kenar = $("pi").width, r = kenar / 2;
+  let atilan, iceride, bekleyen = 0, parca = 0, calisan = false;
+
+  const yaz = () => {
+    const tahmin = (4 * iceride) / atilan;
+    $("pi-sayi").textContent = atilan ? tahmin.toFixed(4).replace(".", ",") : "?";
+    $("pi-not").textContent = atilan
+      ? `${atilan.toLocaleString("tr-TR")} noktanın ${iceride.toLocaleString("tr-TR")} tanesi içeride. Gerçek pi: 3,1416`
+      : "Henüz nokta yok.";
+  };
+  const at = () => {
+    const n = sakin ? bekleyen : Math.min(bekleyen, parca);
+    for (let i = 0; i < n; i++) {
+      const x = Math.random() * kenar, y = Math.random() * kenar;
+      const icinde = (x - r) ** 2 + (y - r) ** 2 <= r * r;
+      if (icinde) iceride++;
+      c.fillStyle = icinde ? "#74f56a" : "#2f8f9c";
+      c.fillRect(x - 1.5, y - 1.5, 3, 3);
+    }
+    atilan += n;
+    bekleyen -= n;
+    calisan = bekleyen > 0;
+    if (calisan) requestAnimationFrame(at);
+    yaz();
+  };
+  const ekleNokta = (n) => { bekleyen += n; parca = Math.ceil(bekleyen / 60); if (!calisan) { calisan = true; at(); } };
+  const temizle = () => {
+    atilan = iceride = bekleyen = 0;
+    c.clearRect(0, 0, kenar, kenar);
+    c.strokeStyle = "#a9c2b6";
+    c.lineWidth = 2;
+    c.beginPath();
+    c.arc(r, r, r - 1, 0, Math.PI * 2);
+    c.stroke();
+    yaz();
+  };
+  $("pi-az").onclick = () => ekleNokta(100);
+  $("pi-cok").onclick = () => ekleNokta(10000);
+  $("pi-bas").onclick = temizle;
+  temizle();
+}
+
+/* ---------- EBOB: tek tek deneme ile Öklid ---------- */
+{
+  const yaris = () => {
+    const a = +$("ebob-a").value, b = +$("ebob-b").value;
+    $("ebob-a-yazi").textContent = a;
+    $("ebob-b-yazi").textContent = b;
+
+    let aday = Math.min(a, b), deneme = 1;
+    while (a % aday || b % aday) { aday--; deneme++; }
+
+    const adimlar = [];
+    for (let x = a, y = b; y; [x, y] = [y, x % y]) adimlar.push(`${x} % ${y} = ${x % y}`);
+
+    $("ebob-sonuc").textContent = `EBOB(${a}, ${b}) = ${aday}`;
+    $("ebob-yaris").replaceChildren();
+    const enCok = Math.max(deneme, adimlar.length);
+    for (const [ad, n] of [["Tek tek deneme", deneme], ["Öklid", adimlar.length]]) {
+      const satir = ekle($("ebob-yaris"), "div");
+      ekle(satir, "span", ad);
+      ekle(satir, "b", `${n} adım`);
+      ekle(ekle(satir, "div"), "i").style.width = (n / enCok) * 100 + "%";
+    }
+    $("ebob-adimlar").replaceChildren();
+    for (const s of adimlar) ekle($("ebob-adimlar"), "li", s);
+  };
+  $("ebob-a").oninput = $("ebob-b").oninput = yaris;
+  yaris();
+}
+
 /* ---------- Arkadaki ışık akışı (WebGL) ---------- */
 {
   const tuval = $("akis");

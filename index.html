@@ -23,7 +23,7 @@
   <nav aria-label="Ana menü">
     <a href="#hakkimda">Hakkımda</a>
     <a href="#projeler">Projeler</a>
-    <a href="#deney">Deney</a>
+    <a href="#deney">Deneyler</a>
   </nav>
   <a class="dugme" href="#iletisim">İletişim</a>
 </header>
@@ -66,15 +66,84 @@
     <div class="sahne genis"><div id="liste" class="ekran"></div></div>
   </section>
 
-  <section id="deney" class="deney">
-    <div>
-      <h2>Bir sayı tut, bulayım</h2>
-      <p>İkili arama her adımda kalan sayıların yarısını eler. Bu yüzden 100 sayı için 7 adım her zaman yeter.</p>
-      <label for="hedef">Tuttuğun sayı: <output id="hedef-yazi" for="hedef">73</output></label>
-      <input id="hedef" type="range" min="1" max="100" value="73">
-      <p id="sonuc" aria-live="polite"></p>
+  <section id="deney">
+    <h2>Deneyler</h2>
+    <div id="deney-sec" class="sira" role="group" aria-label="Deney seç"></div>
+
+    <div class="deney" data-ad="Sayı tut">
+      <div>
+        <h3>Bir sayı tut, bulayım</h3>
+        <p>İkili arama her adımda kalan sayıların yarısını eler. Bu yüzden 100 sayı için 7 adım her zaman yeter.</p>
+        <label for="hedef">Tuttuğun sayı: <output id="hedef-yazi" for="hedef">73</output></label>
+        <input id="hedef" type="range" min="1" max="100" value="73">
+        <p id="sonuc" aria-live="polite"></p>
+      </div>
+      <ol id="adimlar" class="panel"></ol>
     </div>
-    <ol id="adimlar" class="panel"></ol>
+
+    <div class="deney" data-ad="Nehri geç" hidden>
+      <div>
+        <h3>Üçünü de karşıya geçir</h3>
+        <p>Kayık çiftçiyle birlikte tek yolcu alıyor. Çiftçi yokken tilki tavuğu, tavuk da mısırı yer. Geçirmek istediğine bas.</p>
+        <p id="nehir-durum" class="durum" aria-live="polite"></p>
+        <div class="sira">
+          <button id="nehir-bas" type="button">Baştan başla</button>
+          <button id="nehir-coz" type="button">Bilgisayar çözsün</button>
+        </div>
+      </div>
+      <div id="nehir" class="panel"></div>
+    </div>
+
+    <div class="deney" data-ad="Sayıyı taşır" hidden>
+      <div>
+        <h3>1 ekle, sayı eksiye düşsün</h3>
+        <p>Java'da int 32 bitlik bir kutu. En büyük sayıya 1 eklersen hata vermez, sessizce en küçük sayıya döner. Buna taşma deniyor.</p>
+        <p>1996'da Ariane 5 roketi, büyük bir sayı 16 bitlik kutuya sığmadığı için kalkıştan yaklaşık 40 saniye sonra parçalandı.</p>
+        <div class="sira">
+          <button id="tasma-ekle" type="button">1 ekle</button>
+          <button id="tasma-bas" type="button">Baştan başla</button>
+        </div>
+      </div>
+      <div class="panel tasma">
+        <p>int sayi</p>
+        <output id="tasma-sayi"></output>
+        <div id="bitler" aria-hidden="true"></div>
+        <p id="tasma-not" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <div class="deney" data-ad="Noktayla pi bul" hidden>
+      <div>
+        <h3>Rastgele nokta at, pi çıksın</h3>
+        <p>Kareye rastgele nokta at, dairenin içine düşenleri say. İçeridekilerin oranını 4 ile çarpınca pi sayısına yaklaşırsın. Yöntemin adı Monte Carlo.</p>
+        <p class="durum">Tahmin: <output id="pi-sayi">?</output></p>
+        <p id="pi-not"></p>
+        <div class="sira">
+          <button id="pi-az" type="button">100 nokta at</button>
+          <button id="pi-cok" type="button">10.000 nokta at</button>
+          <button id="pi-bas" type="button">Temizle</button>
+        </div>
+      </div>
+      <div class="panel"><canvas id="pi" width="640" height="640" role="img" aria-label="Karenin içindeki daireye atılan rastgele noktalar"></canvas></div>
+    </div>
+
+    <div class="deney" data-ad="EBOB yarışı" hidden>
+      <div>
+        <h3>Aynı cevap, bambaşka hız</h3>
+        <p>İki sayının en büyük ortak bölenini bulmanın iki yolu: küçük sayıdan geriye tek tek denemek ya da Öklid'in 2300 yıllık kalan yöntemi.</p>
+        <label for="ebob-a">Birinci sayı: <output id="ebob-a-yazi" for="ebob-a"></output></label>
+        <input id="ebob-a" type="range" min="1" max="999" value="252">
+        <label for="ebob-b">İkinci sayı: <output id="ebob-b-yazi" for="ebob-b"></output></label>
+        <input id="ebob-b" type="range" min="1" max="999" value="198">
+      </div>
+      <div class="panel ebob">
+        <p id="ebob-sonuc" class="durum" aria-live="polite"></p>
+        <div id="ebob-yaris"></div>
+        <ol id="ebob-adimlar"></ol>
+      </div>
+    </div>
+
+    <p class="alinti"><q>Önce düşün, sonra yaz; her hafta biraz daha büyük bir program.</q> Son dört deneyin fikirleri Doç. Dr. Ferhat Uçar'ın <a href="https://drferhatu.github.io/algoritma-ve-programlama-1/">Algoritma ve Programlama I</a> dersinden, alıntı da dersin sitesinden.</p>
   </section>
 
   <section id="iletisim" class="sahne genis">
