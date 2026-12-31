@@ -173,6 +173,8 @@ main > .iletisim {
 .iletisim h2 { font-size: clamp(38px, 6vw, 80px); max-width: 11em; margin-bottom: 32px; }
 .iletisim .dugme { background: var(--koyu); color: var(--yazi); }
 .iletisim .dugme:hover { background: #12382a; }
+.iletisim .dugme { gap: 10px; }
+.iletisim .dugme svg { width: 20px; height: 20px; fill: currentColor; }
 .iletisim .dugme.cam { background: none; color: var(--koyu); box-shadow: inset 0 0 0 2px var(--koyu); }
 .iletisim .dugme.cam:hover { background: var(--koyu); color: var(--yazi); }
 .iletisim :focus-visible { outline-color: var(--koyu); }
