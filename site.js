@@ -13,6 +13,13 @@ const ekle = (ust, etiket, yazi, sinif) => {
   document.title = ICERIK.ad;
   for (const e of document.querySelectorAll("[data-alan]")) e.textContent = ICERIK[e.dataset.alan];
 
+  $("kisaca").before(...ICERIK.hakkimda.map((m) => ekle($("hakkimda-yazi"), "p", m)));
+  for (const [ad, deger] of ICERIK.kisaca) {
+    const satir = ekle($("kisaca"), "div");
+    ekle(satir, "dt", ad);
+    ekle(satir, "dd", deger);
+  }
+
   for (const p of ICERIK.projeler) {
     const proje = ekle($("liste"), "details");
     const bas = ekle(proje, "summary");

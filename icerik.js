@@ -3,8 +3,19 @@
 const ICERIK = {
   ad: "Burak Azık",
   rol: "Yazılım mühendisliği öğrencisi",
-  hakkimda:
-    "Selam! Yazılım mühendisliğinde ilk yılım. Şu sıralar algoritmalarla uğraşıyorum, öğrendikçe yaptıklarımı buraya ekleyeceğim :)",
+  // İlk paragraf büyük yazılır, altına istediğin kadar paragraf ekleyebilirsin.
+  hakkimda: [
+    "Selam! Ben Burak, Fırat Üniversitesi'nde yazılım mühendisliği okuyorum. Daha ilk yılım.",
+    "Bu bölümü bana en uygunu olduğunu düşündüğüm için seçtim. İlk Java dosyamı ekim başında yazdım, ekrana sadece adımı ve kısa bir cümle yazdırıyordu. Sonra koşullar, döngüler, metotlar ve diziler geldi. Hepsini öğrencilere burs hesaplayan bir programda bir araya getirdim.",
+    "İki ekip arkadaşımla Harput: Casusun Kaçışı adında 3D bir oyun yaptık ve katıldığımız yarışmada 3. olduk.",
+    "Şu sıralar algoritmalarla uğraşıyorum. Öğrendikçe yaptıklarımı buraya ekleyeceğim :)",
+  ],
+  kisaca: [
+    ["Okul", "Fırat Üniversitesi"],
+    ["Bölüm", "Yazılım Mühendisliği, 1. sınıf"],
+    ["Öğrendiğim dil", "Java"],
+    ["Şu an çalıştığım konu", "Algoritmalar"],
+  ],
 
   eposta: "",    // örnek: "ben@ornek.com" (herkese açık görünür)
   github: "https://github.com/burakazik",
