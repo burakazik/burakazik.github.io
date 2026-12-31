@@ -66,11 +66,11 @@ const ekle = (ust, etiket, yazi, sinif) => {
   }
   const baglar = [
     ["E-posta gönder", ICERIK.eposta && "mailto:" + ICERIK.eposta],
-    ["GitHub", ICERIK.github],
     ["LinkedIn", ICERIK.linkedin],
     ["Instagram", ICERIK.instagram],
+    ["GitHub", ICERIK.github],
   ].filter(([, adres]) => adres);
-  for (const [ad, adres] of baglar) ekle($("baglantilar"), "a", ad, "dugme").href = adres;
+  for (const [ad, adres] of baglar) ekle($("baglantilar"), "a", ad, ad === "GitHub" ? "dugme cam" : "dugme").href = adres;
   if (!baglar.length) ekle($("baglantilar"), "p", "İletişim bağlantıları yakında burada.");
 }
 

@@ -18,8 +18,8 @@ const ICERIK = {
 
   eposta: "",    // örnek: "ben@ornek.com" (herkese açık görünür)
   github: "https://github.com/burakazik",
-  linkedin: "",
-  instagram: "",
+  linkedin: "https://www.linkedin.com/in/burak-az%C4%B1k-a15520444/",
+  instagram: "https://www.instagram.com/burak_azik/",
 
   // Yeni proje eklemek için bir { ... } bloğunu kopyalayıp altına yapıştır.
   // Projeye tıklanınca gorseller, metin, ozellikler, ekip, son, gruplar ve dugmeler açılır; kullanmadığını silebilirsin.
