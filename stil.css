@@ -79,6 +79,8 @@ nav a:hover { color: var(--yazi); }
   content: ""; position: absolute; inset: 0; border-radius: 24px;
   background: #16483a; transform: translateZ(-22px); box-shadow: 0 40px 80px rgb(0 0 0 / .6);
 }
+.genis { perspective: 2200px; }
+.genis > .ekran { --x: 1deg; --y: -3deg; }
 .ekran-bas { display: flex; justify-content: space-between; align-items: center; gap: 10px; transform: translateZ(18px); }
 .sekmeler { display: flex; flex-wrap: wrap; gap: 4px; }
 .ekran button { padding-inline: 14px; font-size: 15px; }
@@ -112,7 +114,9 @@ main > section:not(.kahraman) { padding-block: clamp(56px, 8vw, 120px); }
 #kisaca dt { color: var(--soluk); font-size: 15px; }
 #kisaca dd { margin: 2px 0 0; font-weight: 600; }
 
-#liste { margin-top: 36px; background: var(--cam); border: 1px solid var(--cizgi); border-radius: 24px; overflow: hidden; }
+#liste { margin-top: 36px; padding: 0; }
+#liste > :first-child > summary { border-radius: 23px 23px 0 0; }
+#liste > :last-child:not([open]) > summary { border-radius: 0 0 23px 23px; }
 #liste > * + * { border-top: 1px solid var(--cizgi); }
 #liste summary {
   display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 2fr) minmax(0, 1fr) 24px;
@@ -165,18 +169,18 @@ input[type=range] { width: 100%; height: 44px; accent-color: var(--lime); cursor
 #adimlar span { font-size: 15px; color: var(--soluk); }
 #adimlar .buldu span { color: var(--lime); font-weight: 600; }
 
-main > .iletisim {
-  width: calc(100% - 2 * max(4vw, 18px)); max-width: 1180px;
-  padding: clamp(40px, 7vw, 96px) clamp(22px, 5vw, 72px);
-  background: var(--lime); color: var(--koyu); border-radius: 36px;
+main > #iletisim { padding-block: 40px 56px; }
+.iletisim {
+  padding: clamp(56px, 8vw, 112px) clamp(22px, 5vw, 72px);
+  background: var(--lime); color: var(--koyu); border: 0; border-radius: 36px;
 }
-.iletisim h2 { font-size: clamp(38px, 6vw, 80px); max-width: 11em; margin-bottom: 32px; }
+.iletisim::before { background: #2c8f35; border-radius: 36px; }
+.iletisim h2 { transform: translateZ(24px); font-size: clamp(38px, 6vw, 80px); max-width: 11em; margin-bottom: 32px; }
 .iletisim .dugme { background: var(--koyu); color: var(--yazi); }
 .iletisim .dugme:hover { background: #12382a; }
+.iletisim .sira { transform: translateZ(44px); }
 .iletisim .dugme { gap: 10px; }
 .iletisim .dugme svg { width: 20px; height: 20px; fill: currentColor; }
-.iletisim .dugme.cam { background: none; color: var(--koyu); box-shadow: inset 0 0 0 2px var(--koyu); }
-.iletisim .dugme.cam:hover { background: var(--koyu); color: var(--yazi); }
 .iletisim :focus-visible { outline-color: var(--koyu); }
 footer { display: flex; justify-content: space-between; gap: 20px; padding-block: 40px; color: #c9ddd2; }
 
