@@ -7,7 +7,7 @@ const ICERIK = {
   hakkimda: [
     "Selam! Ben Burak, Fırat Üniversitesi'nde yazılım mühendisliği okuyorum. Daha ilk yılım.",
     "Bu bölümü bana en uygunu olduğunu düşündüğüm için seçtim. İlk Java dosyamı ekim başında yazdım, ekrana sadece adımı ve kısa bir cümle yazdırıyordu. Sonra koşullar, döngüler, metotlar ve diziler geldi. Hepsini öğrencilere burs hesaplayan bir programda bir araya getirdim.",
-    "İki ekip arkadaşımla Harput: Casusun Kaçışı adında 3D bir oyun yaptık ve katıldığımız yarışmada 3. olduk.",
+    "İki ekip arkadaşımla Harput: Casusun Kaçışı adında 3D bir oyun yaptık ve katıldığımız Game Jam'de 3. olduk.",
     "Şu sıralar algoritmalarla uğraşıyorum. Öğrendikçe yaptıklarımı buraya ekleyeceğim :)",
   ],
   kisaca: [
@@ -26,7 +26,7 @@ const ICERIK = {
   projeler: [
     {
       ad: "Harput: Casusun Kaçışı",
-      aciklama: "Kuşatma altındaki Harput Kalesi'nden kaçmaya çalıştığın 3D gizlilik oyunu. Yarışmada 3. olduk.",
+      aciklama: "Kuşatma altındaki Harput Kalesi'nden kaçmaya çalıştığın 3D gizlilik oyunu. Game Jam'de 3. olduk.",
       araclar: "JavaScript, Three.js",
       gorseller: [
         ["harput-kapak.jpg", "Oyunun açılış ekranı: gece vakti kuşatma altındaki Harput Kalesi"],
