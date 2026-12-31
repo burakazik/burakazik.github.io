@@ -8,6 +8,13 @@ const ekle = (ust, etiket, yazi, sinif) => {
   return e;
 };
 
+// Öğe kaydırınca ilk kez ekrana girdiğinde bir kere çalışır.
+const gorununce = (oge, is) => new IntersectionObserver(([g], goz) => {
+  if (g.isIntersecting) { goz.disconnect(); is(); }
+}, { rootMargin: "0px 0px -14%" }).observe(oge);
+
+const renk = (ad) => getComputedStyle(document.documentElement).getPropertyValue(ad).trim();
+
 /* ---------- İçerik (icerik.js) ---------- */
 {
   document.title = ICERIK.ad;
@@ -21,7 +28,8 @@ const ekle = (ust, etiket, yazi, sinif) => {
   }
 
   for (const p of ICERIK.projeler) {
-    const proje = ekle($("liste"), "details");
+    const proje = ekle(ekle(ekle($("liste"), "div", "", "sahne genis"), "div", "", "ekran proje"), "details");
+    proje.open = true;
     const bas = ekle(proje, "summary");
     ekle(bas, "h3", p.ad);
     ekle(bas, "p", p.aciklama);
@@ -194,7 +202,7 @@ System.out.println("Bu benim ilk Java dosyam.");`,
   // Yatış: kendi kendine sallanır; fare üstündeyken fareyi izler. Duraklat hepsini durdurur.
   const yatir = (ekran, guc) => {
     const sahne = ekran.parentElement;
-    let x = 4 * guc, y = -12 * guc, sure = 0, once = 0, fare = null, boy = 1;
+    let x = 4 * guc, y = -12 * guc, sure = 0, once = 0, fare = null, boy = 1, ekranda = false;
     // Kutu uzadıkça (proje açılınca) yatış azalır, yazı okunur kalır.
     new ResizeObserver(() => { boy = Math.min(1, 620 / ekran.offsetHeight); }).observe(ekran);
     sahne.addEventListener("pointermove", (e) => {
@@ -203,7 +211,10 @@ System.out.println("Bu benim ilk Java dosyam.");`,
       fare = [(e.clientX - r.left) / r.width * 2 - 1, (e.clientY - r.top) / r.height * 2 - 1];
     }, { passive: true });
     sahne.addEventListener("pointerleave", () => { fare = null; });
+    new IntersectionObserver(([g]) => { ekranda = g.isIntersecting; }, { rootMargin: "120px" }).observe(sahne);
     const salla = (ms) => {
+      requestAnimationFrame(salla);
+      if (!ekranda) { once = ms; return; }
       const dt = Math.min(ms - once, 50);
       once = ms;
       if (calisiyor && !fare) sure += dt / 1000;
@@ -215,15 +226,20 @@ System.out.println("Bu benim ilk Java dosyam.");`,
       y += (hy * guc * boy - y) * k;
       ekran.style.setProperty("--x", x.toFixed(2) + "deg");
       ekran.style.setProperty("--y", y.toFixed(2) + "deg");
-      requestAnimationFrame(salla);
     };
     requestAnimationFrame(salla);
   };
   if (!sakin) {
     yatir($("ekran"), 1);
     yatir($("hakkimda-yazi"), 0.6); // uzun yazı rahat okunsun diye daha hafif
-    yatir($("liste"), 0.35);
+    for (const e of document.querySelectorAll(".proje")) yatir(e, 0.45);
+    for (const e of document.querySelectorAll(".deney .ekran")) yatir(e, 0.6);
     yatir($("iletisim-kutu"), 0.75);
+    for (const e of document.querySelectorAll("#liste > .sahne, .deney > *, #hakkimda > .sahne, #iletisim > .ekran")) {
+      const kap = e.classList.contains("ekran") ? e.parentElement : e;
+      kap.classList.add("bekle");
+      gorununce(kap, () => kap.classList.add("geldi"));
+    }
   }
 }
 /* ---------- İkili arama ---------- */
@@ -252,21 +268,11 @@ System.out.println("Bu benim ilk Java dosyam.");`,
   ara();
 }
 
-/* ---------- Deney seçici ---------- */
-{
-  const deneyler = [...document.querySelectorAll(".deney")];
-  const goster = (n) => {
-    deneyler.forEach((d, i) => { d.hidden = i !== n; });
-    [...$("deney-sec").children].forEach((b, i) => b.setAttribute("aria-pressed", i === n));
-  };
-  deneyler.forEach((d, i) => {
-    const b = ekle($("deney-sec"), "button", d.dataset.ad);
-    b.type = "button";
-    b.onclick = () => goster(i);
-  });
-  goster(0);
-}
-
+/* ---------- Deneylere kısa yol ---------- */
+document.querySelectorAll(".deney").forEach((d, i) => {
+  d.id = "deney-" + (i + 1);
+  ekle($("deney-sec"), "a", d.dataset.ad, "dugme cam").href = "#" + d.id;
+});
 /* ---------- Nehir bulmacası ---------- */
 {
   // Durum 4 bit: çiftçi 1, tilki 2, tavuk 4, mısır 8. Bit 1 ise karşı kıyıda.
@@ -362,6 +368,7 @@ System.out.println("Bu benim ilk Java dosyam.");`,
 {
   const c = $("pi").getContext("2d");
   const kenar = $("pi").width, r = kenar / 2;
+  const ic = renk("--vurgu"), dis = renk("--ikinci");
   let atilan, iceride, bekleyen = 0, parca = 0, calisan = false;
 
   const yaz = () => {
@@ -377,7 +384,7 @@ System.out.println("Bu benim ilk Java dosyam.");`,
       const x = Math.random() * kenar, y = Math.random() * kenar;
       const icinde = (x - r) ** 2 + (y - r) ** 2 <= r * r;
       if (icinde) iceride++;
-      c.fillStyle = icinde ? "#74f56a" : "#2f8f9c";
+      c.fillStyle = icinde ? ic : dis;
       c.fillRect(x - 1.5, y - 1.5, 3, 3);
     }
     atilan += n;
@@ -390,7 +397,7 @@ System.out.println("Bu benim ilk Java dosyam.");`,
   const temizle = () => {
     atilan = iceride = bekleyen = 0;
     c.clearRect(0, 0, kenar, kenar);
-    c.strokeStyle = "#a9c2b6";
+    c.strokeStyle = renk("--soluk");
     c.lineWidth = 2;
     c.beginPath();
     c.arc(r, r, r - 1, 0, Math.PI * 2);
@@ -401,6 +408,7 @@ System.out.println("Bu benim ilk Java dosyam.");`,
   $("pi-cok").onclick = () => ekleNokta(10000);
   $("pi-bas").onclick = temizle;
   temizle();
+  gorununce($("pi"), () => ekleNokta(1500)); // görününce kendi kendine başlar
 }
 
 /* ---------- EBOB: tek tek deneme ile Öklid ---------- */
@@ -438,7 +446,7 @@ System.out.println("Bu benim ilk Java dosyam.");`,
   const gl = tuval.getContext("webgl", { antialias: false, alpha: false });
   const kod = `
 precision highp float;
-uniform vec2 boyut; uniform float t, kay; uniform vec3 fare;
+uniform vec2 boyut; uniform float t, kay; uniform vec3 fare, isik1, isik2, isik3, zemin;
 float tel(float u, float f, float faz){ return pow(.5 + .5*sin(u*f + faz), 14.); }
 void main(){
   vec2 p = (gl_FragCoord.xy*2. - boyut) / boyut.y;
@@ -458,17 +466,16 @@ void main(){
                + tel(bukum, 17., -y*2.2 + t*.7)*.55
                + tel(bukum, 31., y*3. - t*.9)*.35;
   float nabiz = .75 + .25*sin(y*3.5 + t*1.4);
-  vec3 yesil = vec3(.36,.98,.36), deniz = vec3(.04,.70,.55), mavi = vec3(.08,.42,.95);
-  vec3 renk = mix(yesil, deniz, smoothstep(-1.1,.2,u));
-  renk = mix(renk, mavi, smoothstep(.1,1.5,u));
+  vec3 renk = mix(isik1, isik2, smoothstep(-1.1,.2,u));
+  renk = mix(renk, isik3, smoothstep(.1,1.5,u));
   vec3 c = renk*(govde*.34 + hale) + renk*teller*govde*nabiz*.85;
-  c += vec3(.75,1.,.8)*pow(teller*govde*.62, 3.)*.35;
+  c += mix(isik1, vec3(1.), .6)*pow(teller*govde*.62, 3.)*.35;
   c *= 1. + .7*fare.z*exp(-dot(p - fare.xy, p - fare.xy)*3.);
   float sol = smoothstep(-oran, oran*.15, p.x);
   c *= mix(.30, 1., sol) * (oran < 1. ? .55 : 1.2);
   c = 1. - exp(-c*1.25);
   c += (fract(sin(dot(gl_FragCoord.xy, vec2(12.9898,78.233)))*43758.5453) - .5)/160.;
-  gl_FragColor = vec4(vec3(.012,.031,.027) + c, 1.);
+  gl_FragColor = vec4(zemin + c, 1.);
 }`;
   const golge = (tur, kaynak) => {
     const s = gl.createShader(tur);
@@ -490,6 +497,11 @@ void main(){
     gl.enableVertexAttribArray(konum);
     gl.vertexAttribPointer(konum, 2, gl.FLOAT, false, 0, 0);
     const [uB, uT, uK, uF] = ["boyut", "t", "kay", "fare"].map((ad) => gl.getUniformLocation(prog, ad));
+    for (const ad of ["isik1", "isik2", "isik3"]) gl.uniform3f(gl.getUniformLocation(prog, ad), ...renk("--" + ad).split(" ").map(Number));
+    const nokta = document.createElement("canvas").getContext("2d");
+    nokta.fillStyle = getComputedStyle(document.documentElement).backgroundColor;
+    nokta.fillRect(0, 0, 1, 1);
+    gl.uniform3f(gl.getUniformLocation(prog, "zemin"), ...[...nokta.getImageData(0, 0, 1, 1).data].slice(0, 3).map((n) => n / 255));
     let kay = scrollY / innerHeight;
     const fare = [0, 0, 0], imlec = [0, 0, 0]; // x, y, etki (0-1)
     if (!sakin) {

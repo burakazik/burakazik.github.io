@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kişisel site</title>
 <meta name="description" content="Yazılım mühendisliği öğrencisinin projeleri ve algoritma deneyleri.">
-<meta name="theme-color" content="#030807">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2374f56a'/%3E%3Cpath d='M9 22C18 22 14 10 23 10' fill='none' stroke='%23031008' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#02060c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2386d9ff'/%3E%3Cpath d='M9 22C18 22 14 10 23 10' fill='none' stroke='%2304101c' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&family=Newsreader:ital,opsz,wght@1,6..72,400&display=swap">
@@ -63,25 +63,14 @@
 
   <section id="projeler">
     <h2>Projeler</h2>
-    <div class="sahne genis"><div id="liste" class="ekran"></div></div>
+    <div id="liste"></div>
   </section>
 
   <section id="deney">
     <h2>Deneyler</h2>
-    <div id="deney-sec" class="sira" role="group" aria-label="Deney seç"></div>
+    <nav id="deney-sec" class="sira" aria-label="Deneyler"></nav>
 
-    <div class="deney" data-ad="Sayı tut">
-      <div>
-        <h3>Bir sayı tut, bulayım</h3>
-        <p>İkili arama her adımda kalan sayıların yarısını eler. Bu yüzden 100 sayı için 7 adım her zaman yeter.</p>
-        <label for="hedef">Tuttuğun sayı: <output id="hedef-yazi" for="hedef">73</output></label>
-        <input id="hedef" type="range" min="1" max="100" value="73">
-        <p id="sonuc" aria-live="polite"></p>
-      </div>
-      <ol id="adimlar" class="panel"></ol>
-    </div>
-
-    <div class="deney" data-ad="Nehri geç" hidden>
+    <div class="deney" data-ad="Nehri geç">
       <div>
         <h3>Üçünü de karşıya geçir</h3>
         <p>Kayık çiftçiyle birlikte tek yolcu alıyor. Çiftçi yokken tilki tavuğu, tavuk da mısırı yer. Geçirmek istediğine bas.</p>
@@ -91,10 +80,21 @@
           <button id="nehir-coz" type="button">Bilgisayar çözsün</button>
         </div>
       </div>
-      <div id="nehir" class="panel"></div>
+      <div class="sahne"><div id="nehir" class="ekran"></div></div>
     </div>
 
-    <div class="deney" data-ad="Sayıyı taşır" hidden>
+    <div class="deney" data-ad="Sayı tut">
+      <div>
+        <h3>Bir sayı tut, bulayım</h3>
+        <p>İkili arama her adımda kalan sayıların yarısını eler. Bu yüzden 100 sayı için 7 adım her zaman yeter.</p>
+        <label for="hedef">Tuttuğun sayı: <output id="hedef-yazi" for="hedef">73</output></label>
+        <input id="hedef" type="range" min="1" max="100" value="73">
+        <p id="sonuc" aria-live="polite"></p>
+      </div>
+      <div class="sahne"><ol id="adimlar" class="ekran"></ol></div>
+    </div>
+
+    <div class="deney" data-ad="Sayıyı taşır">
       <div>
         <h3>1 ekle, sayı eksiye düşsün</h3>
         <p>Java'da int 32 bitlik bir kutu. En büyük sayıya 1 eklersen hata vermez, sessizce en küçük sayıya döner. Buna taşma deniyor.</p>
@@ -104,15 +104,15 @@
           <button id="tasma-bas" type="button">Baştan başla</button>
         </div>
       </div>
-      <div class="panel tasma">
+      <div class="sahne"><div class="ekran tasma">
         <p>int sayi</p>
         <output id="tasma-sayi"></output>
         <div id="bitler" aria-hidden="true"></div>
         <p id="tasma-not" aria-live="polite"></p>
-      </div>
+      </div></div>
     </div>
 
-    <div class="deney" data-ad="Noktayla pi bul" hidden>
+    <div class="deney" data-ad="Noktayla pi bul">
       <div>
         <h3>Rastgele nokta at, pi çıksın</h3>
         <p>Kareye rastgele nokta at, dairenin içine düşenleri say. İçeridekilerin oranını 4 ile çarpınca pi sayısına yaklaşırsın. Yöntemin adı Monte Carlo.</p>
@@ -124,10 +124,10 @@
           <button id="pi-bas" type="button">Temizle</button>
         </div>
       </div>
-      <div class="panel"><canvas id="pi" width="640" height="640" role="img" aria-label="Karenin içindeki daireye atılan rastgele noktalar"></canvas></div>
+      <div class="sahne"><div class="ekran"><canvas id="pi" width="640" height="640" role="img" aria-label="Karenin içindeki daireye atılan rastgele noktalar"></canvas></div></div>
     </div>
 
-    <div class="deney" data-ad="EBOB yarışı" hidden>
+    <div class="deney" data-ad="EBOB yarışı">
       <div>
         <h3>Aynı cevap, bambaşka hız</h3>
         <p>İki sayının en büyük ortak bölenini bulmanın iki yolu: küçük sayıdan geriye tek tek denemek ya da Öklid'in 2300 yıllık kalan yöntemi.</p>
@@ -136,14 +136,14 @@
         <label for="ebob-b">İkinci sayı: <output id="ebob-b-yazi" for="ebob-b"></output></label>
         <input id="ebob-b" type="range" min="1" max="999" value="198">
       </div>
-      <div class="panel ebob">
+      <div class="sahne"><div class="ekran ebob">
         <p id="ebob-sonuc" class="durum" aria-live="polite"></p>
         <div id="ebob-yaris"></div>
         <ol id="ebob-adimlar"></ol>
-      </div>
+      </div></div>
     </div>
 
-    <p class="alinti"><q>Önce düşün, sonra yaz; her hafta biraz daha büyük bir program.</q> Son dört deneyin fikirleri Doç. Dr. Ferhat Uçar'ın <a href="https://drferhatu.github.io/algoritma-ve-programlama-1/">Algoritma ve Programlama I</a> dersinden, alıntı da dersin sitesinden.</p>
+    <p class="alinti"><q>Önce düşün, sonra yaz; her hafta biraz daha büyük bir program.</q> Sayı tutma dışındaki deneylerin fikirleri Doç. Dr. Ferhat Uçar'ın <a href="https://drferhatu.github.io/algoritma-ve-programlama-1/">Algoritma ve Programlama I</a> dersinden, alıntı da dersin sitesinden.</p>
   </section>
 
   <section id="iletisim" class="sahne genis">
