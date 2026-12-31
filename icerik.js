@@ -14,7 +14,6 @@ const ICERIK = {
     ["Okul", "Fırat Üniversitesi"],
     ["Bölüm", "Yazılım Mühendisliği, 1. sınıf"],
     ["Öğrendiğim dil", "Java"],
-    ["Şu an çalıştığım konu", "Algoritmalar"],
   ],
 
   eposta: "",    // örnek: "ben@ornek.com" (herkese açık görünür)

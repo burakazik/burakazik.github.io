@@ -171,10 +171,10 @@ System.out.println("Bu benim ilk Java dosyam.");`,
   dugme();
   sec(0);
 
-  // Yatış: kendi kendine sallanır; fare ekranın üstündeyken fareyi izler.
-  const ekran = $("ekran"), sahne = ekran.parentElement;
-  if (!sakin) {
-    let x = 4, y = -12, sure = 0, once = 0, fare = null;
+  // Yatış: kendi kendine sallanır; fare üstündeyken fareyi izler. Duraklat hepsini durdurur.
+  const yatir = (ekran, guc) => {
+    const sahne = ekran.parentElement;
+    let x = 4 * guc, y = -12 * guc, sure = 0, once = 0, fare = null;
     sahne.addEventListener("pointermove", (e) => {
       if (e.pointerType === "touch") return;
       const r = sahne.getBoundingClientRect();
@@ -189,13 +189,17 @@ System.out.println("Bu benim ilk Java dosyam.");`,
       const hy = fare ? fare[0] * genis * 0.8 : -Math.cos(sure * 0.75) * genis;
       const hx = fare ? -fare[1] * 8 : 3 + Math.sin(sure * 0.5) * 3;
       const k = 1 - Math.exp(-dt / 180);
-      x += (hx - x) * k;
-      y += (hy - y) * k;
+      x += (hx * guc - x) * k;
+      y += (hy * guc - y) * k;
       ekran.style.setProperty("--x", x.toFixed(2) + "deg");
       ekran.style.setProperty("--y", y.toFixed(2) + "deg");
       requestAnimationFrame(salla);
     };
     requestAnimationFrame(salla);
+  };
+  if (!sakin) {
+    yatir($("ekran"), 1);
+    yatir($("hakkimda-yazi"), 0.6); // uzun yazı rahat okunsun diye daha hafif
   }
 }
 /* ---------- İkili arama ---------- */
