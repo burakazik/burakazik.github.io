@@ -54,8 +54,10 @@ header::before {
   background: linear-gradient(var(--zemin) 45%, transparent); pointer-events: none;
 }
 .marka { display: flex; align-items: center; gap: 10px; font-weight: 600; }
-.marka svg { width: 30px; flex: none; fill: var(--vurgu); }
-.marka path { fill: none; stroke: var(--koyu); stroke-width: 4; stroke-linecap: round; }
+.marka svg { width: 32px; flex: none; fill: #0a1a30; stroke: #2b5c86; }
+.marka path { fill: none; stroke: #5b8dff; stroke-width: 2.2; stroke-linecap: round; }
+.marka path:nth-of-type(2) { stroke: #9be1ff; stroke-width: 3.6; }
+.marka path:nth-of-type(3) { stroke: #a78bff; }
 nav { display: flex; gap: 30px; color: var(--soluk); }
 nav a { padding-block: 10px; }
 nav a:hover { color: var(--yazi); }
